@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Recompensas">
+    <title>Sistema de Recompensas</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⭐ Sistema de Recompensas</h1>
+            <p>Gana puntos y canjea recompensas</p>
+        </header>
+
+        <div class="child-selector">
+            <div class="children-container" id="children-container">
+                <button id="add-child-btn" class="child-card add-child">
+                    <div class="child-avatar">➕</div>
+                    <div class="child-name">Agregar</div>
+                </button>
+            </div>
+        </div>
+
+        <div id="main-content" style="display: none;">
+            <div class="points-section">
+                <div class="points-card">
+                    <div class="points-header">
+                        <h2 id="child-name">Nombre</h2>
+                        <button id="delete-child-btn" class="delete-btn" title="Eliminar hijo">🗑️</button>
+                    </div>
+                    <div class="points-display">
+                        <span id="total-points" class="points-number">0</span>
+                        <span>puntos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-section">
+                <div class="action-card positive">
+                    <h3>🎯 Acciones (+10 puntos)</h3>
+                    <div class="action-list">
+                        <button class="action-btn" data-action="Hacer la cama">🛏️ Hacer la cama</button>
+                        <button class="action-btn" data-action="Ayudar en casa">🏠 Ayudar en casa</button>
+                        <button class="action-btn" data-action="Estudiar">📚 Estudiar</button>
+                        <button class="action-btn" data-action="Hacer tarea">✏️ Hacer tarea</button>
+                        <button class="action-btn" data-action="Ordenar habitación">🧹 Ordenar habitación</button>
+                        <button class="action-btn" data-action="Comer bien">🍎 Comer bien</button>
+                        <button class="action-btn" data-action="Hacer ejercicio">🏃 Hacer ejercicio</button>
+                        <button class="action-btn" data-action="Ser amable">💖 Ser amable</button>
+                    </div>
+                    <div class="custom-action">
+                        <input type="text" id="custom-action-input" placeholder="Otra acción personalizada...">
+                        <button id="add-custom-action" class="btn btn-primary">Agregar</button>
+                    </div>
+                </div>
+
+                <div class="action-card negative">
+                    <h3>⚠️ Penalizaciones (-10 puntos)</h3>
+                    <div class="action-list">
+                        <button class="action-btn penalty" data-action="No obedecer">😤 No obedecer</button>
+                        <button class="action-btn penalty" data-action="Pelear">👊 Pelear</button>
+                        <button class="action-btn penalty" data-action="No hacer tarea">❌ No hacer tarea</button>
+                        <button class="action-btn penalty" data-action="Desordenar">🗑️ Desordenar</button>
+                        <button class="action-btn penalty" data-action="Gritar">📢 Gritar</button>
+                        <button class="action-btn penalty" data-action="Mentir">🤥 Mentir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rewards-section">
+                <h3>🎁 Canjear Recompensas</h3>
+                <div class="rewards-grid">
+                    <div class="reward-card" data-points="30">
+                        <div class="reward-icon">📱</div>
+                        <div class="reward-name">30 min de pantalla</div>
+                        <div class="reward-cost">30 puntos</div>
+                        <button class="redeem-btn">Canjear</button>
+                    </div>
+                    <div class="reward-card" data-points="60">
+                        <div class="reward-icon">📺</div>
+                        <div class="reward-name">1 hora de pantalla</div>
+                        <div class="reward-cost">60 puntos</div>
+                        <button class="redeem-btn">Canjear</button>
+                    </div>
+                    <div class="reward-card" data-points="100">
+                        <div class="reward-icon">🎮</div>
+                        <div class="reward-name">2 horas de juegos</div>
+                        <div class="reward-cost">100 puntos</div>
+                        <button class="redeem-btn">Canjear</button>
+                    </div>
+                    <div class="reward-card" data-points="50">
+                        <div class="reward-icon">🍕</div>
+                        <div class="reward-name">Comida favorita</div>
+                        <div class="reward-cost">50 puntos</div>
+                        <button class="redeem-btn">Canjear</button>
+                    </div>
+                    <div class="reward-card" data-points="150">
+                        <div class="reward-icon">🎪</div>
+                        <div class="reward-name">Salida especial</div>
+                        <div class="reward-cost">150 puntos</div>
+                        <button class="redeem-btn">Canjear</button>
+                    </div>
+                    <div class="reward-card" data-points="200">
+                        <div class="reward-icon">🎁</div>
+                        <div class="reward-name">Regalo especial</div>
+                        <div class="reward-cost">200 puntos</div>
+                        <button class="redeem-btn">Canjear</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h3>📋 Historial</h3>
+                <div id="history-list" class="history-list">
+                    <p>No hay actividad reciente</p>
+                </div>
+                <button id="clear-history" class="btn btn-secondary">Borrar historial</button>
+            </div>
+        </div>
+
+        <div id="add-child-modal" class="modal">
+            <div class="modal-content">
+                <h2>Agregar Nuevo Hijo</h2>
+                <input type="text" id="new-child-name" placeholder="Nombre del hijo">
+                <div class="gender-selector">
+                    <p class="gender-label">Seleccionar género:</p>
+                    <div class="gender-options">
+                        <button class="gender-option" data-gender="boy" data-avatar="👦">
+                            <span class="gender-icon">👦</span>
+                            <span class="gender-text">Niño</span>
+                        </button>
+                        <button class="gender-option" data-gender="girl" data-avatar="👧">
+                            <span class="gender-icon">👧</span>
+                            <span class="gender-text">Niña</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button id="save-child" class="btn btn-primary">Guardar</button>
+                    <button id="cancel-child" class="btn btn-secondary">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="firebase-modal" class="modal">
+            <div class="modal-content">
+                <h2>⚙️ Configurar Firebase</h2>
+                <p class="modal-description">Configura Firebase para sincronizar datos entre dispositivos</p>
+                <input type="text" id="firebase-api-key" placeholder="API Key">
+                <input type="text" id="firebase-auth-domain" placeholder="Auth Domain">
+                <input type="text" id="firebase-project-id" placeholder="Project ID">
+                <input type="text" id="firebase-storage-bucket" placeholder="Storage Bucket">
+                <input type="text" id="firebase-messaging-sender-id" placeholder="Messaging Sender ID">
+                <input type="text" id="firebase-app-id" placeholder="App ID">
+                <div class="modal-buttons">
+                    <button id="save-firebase-config" class="btn btn-primary">Guardar</button>
+                    <button id="cancel-firebase-config" class="btn btn-secondary">Cancelar</button>
+                    <button id="clear-firebase-config" class="btn btn-danger">Borrar configuración</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar" id="status-bar">
+            <span id="storage-status">💾 LocalStorage</span>
+            <button id="config-firebase-btn" class="config-btn">⚙️ Configurar</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
