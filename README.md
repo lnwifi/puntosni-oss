@@ -13,6 +13,40 @@ Sistema de puntos para niños que permite ganar recompensas por buenas acciones 
 - ☁️ Sincronización opcional con Firebase
 - 📱 PWA instalable en dispositivos móviles
 - 🔄 Funciona offline
+- 📱 **100% Responsive - Adaptado a todos los dispositivos**
+
+## Diseño Responsive
+
+La aplicación está completamente optimizada para funcionar en todos los tamaños de pantalla:
+
+### 📱 Móviles (360px - 576px)
+- Grid de una columna
+- Botones grandes y fáciles de tocar
+- Modal adaptado
+- Navegación optimizada
+
+### 📱 Tablets (576px - 992px)
+- Grid de dos columnas
+- Tarjetas más compactas
+- Espaciado optimizado
+
+### 💻 Desktop (992px - 1200px)
+- Grid de múltiples columnas
+- Diseño completo
+- Mayor densidad de información
+
+### 🖥️ Desktop Grande (1200px+)
+- Máximo aprovechamiento del espacio
+- Grid de 3-4 columnas
+- Diseño expansivo
+
+### ✨ Características Responsive
+- **Touch-friendly:** Botones mínimos de 44px de alto
+- **Adaptable:** Grids flexibles con CSS Grid
+- **Optimizado:** Media queries para todos los breakpoints
+- **Accesible:** Soporte para preferencias de movimiento reducido
+- **Print-friendly:** Optimizado para imprimir
+- **Safe Areas:** Soporte para notch y barras de navegación
 
 ## Instalación Local
 

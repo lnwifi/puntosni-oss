@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Sistema</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-item {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 2px solid #ddd;
+        }
+        .test-item.pass {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        .test-item.fail {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        .test-item.pending {
+            border-color: #ffc107;
+            background: #fff3cd;
+        }
+        h1 {
+            color: #667eea;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Verificación del Sistema</h1>
+        
+        <div id="test-results">
+            <div class="test-item pending">⏳ Iniciando pruebas...</div>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <button onclick="runTests()">Ejecutar Pruebas</button>
+            <button onclick="location.href='index.html'">Abrir Aplicación</button>
+            <button onclick="location.href='test-firebase.html'">Test Firebase</button>
+        </div>
+    </div>
+
+    <script>
+        function showResult(testName, status, message) {
+            const results = document.getElementById('test-results');
+            const div = document.createElement('div');
+            div.className = `test-item ${status}`;
+            div.innerHTML = `<strong>${testName}:</strong> ${message}`;
+            results.appendChild(div);
+        }
+
+        function runTests() {
+            document.getElementById('test-results').innerHTML = '';
+            
+            // Test 1: Firebase loaded
+            if (typeof firebase !== 'undefined') {
+                showResult('Test 1: Firebase cargado', 'pass', '✅ Firebase está disponible');
+            } else {
+                showResult('Test 1: Firebase cargado', 'fail', '❌ Firebase no está disponible');
+            }
+
+            // Test 2: LocalStorage
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+                showResult('Test 2: LocalStorage', 'pass', '✅ LocalStorage funciona');
+            } catch (e) {
+                showResult('Test 2: LocalStorage', 'fail', '❌ LocalStorage no disponible');
+            }
+
+            // Test 3: Files exist
+            fetch('index.html').then(() => {
+                showResult('Test 3: Archivos', 'pass', '✅ Archivos principales cargados');
+            }).catch(() => {
+                showResult('Test 3: Archivos', 'fail', '❌ Error cargando archivos');
+            });
+
+            // Test 4: Service Worker
+            if ('serviceWorker' in navigator) {
+                showResult('Test 4: Service Worker', 'pass', '✅ Service Worker soportado');
+            } else {
+                showResult('Test 4: Service Worker', 'fail', '❌ Service Worker no soportado');
+            }
+
+            // Test 5: Configuration
+            const config = localStorage.getItem('firebaseConfig');
+            if (config) {
+                showResult('Test 5: Configuración Firebase', 'pass', '✅ Configuración Firebase encontrada');
+            } else {
+                showResult('Test 5: Configuración Firebase', 'pending', '⚠️ Sin configuración Firebase (usando LocalStorage)');
+            }
+
+            // Test 6: Children data
+            const children = localStorage.getItem('children');
+            if (children) {
+                const parsed = JSON.parse(children);
+                showResult('Test 6: Datos hijos', 'pass', `✅ ${parsed.length} hijo(s) guardado(s)`);
+            } else {
+                showResult('Test 6: Datos hijos', 'pending', '⚠️ No hay hijos guardados');
+            }
+        }
+
+        // Auto-run on load
+        window.addEventListener('load', runTests);
+    </script>
+</body>
+</html>

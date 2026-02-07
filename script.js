@@ -6,27 +6,11 @@ let useFirebase = false;
 let db = null;
 let unsubscribeFromChildren = null;
 
-const childrenContainer = document.getElementById('children-container');
-const mainContent = document.getElementById('main-content');
-const addChildBtn = document.getElementById('add-child-btn');
-const addChildModal = document.getElementById('add-child-modal');
-const newChildNameInput = document.getElementById('new-child-name');
-const saveChildBtn = document.getElementById('save-child');
-const cancelChildBtn = document.getElementById('cancel-child');
-const childNameDisplay = document.getElementById('child-name');
-const totalPointsDisplay = document.getElementById('total-points');
-const historyList = document.getElementById('history-list');
-const clearHistoryBtn = document.getElementById('clear-history');
-const customActionInput = document.getElementById('custom-action-input');
-const addCustomActionBtn = document.getElementById('add-custom-action');
-const deleteChildBtn = document.getElementById('delete-child-btn');
-
-const firebaseModal = document.getElementById('firebase-modal');
-const saveFirebaseConfigBtn = document.getElementById('save-firebase-config');
-const cancelFirebaseConfigBtn = document.getElementById('cancel-firebase-config');
-const clearFirebaseConfigBtn = document.getElementById('clear-firebase-config');
-const configFirebaseBtn = document.getElementById('config-firebase-btn');
-const storageStatus = document.getElementById('storage-status');
+let childrenContainer, mainContent, addChildBtn, addChildModal, newChildNameInput;
+let saveChildBtn, cancelChildBtn, childNameDisplay, totalPointsDisplay, historyList;
+let clearHistoryBtn, customActionInput, addCustomActionBtn, deleteChildBtn;
+let firebaseModal, saveFirebaseConfigBtn, cancelFirebaseConfigBtn, clearFirebaseConfigBtn;
+let configFirebaseBtn, storageStatus;
 
 const boyAvatars = ['👦', '🧒', '👱', '👱‍♂️', '🧔', '👨‍🦱', '👨‍🦲', '🧑', '👲', '🤴', '🦸‍♂️', '🦹‍♂️', '👷', '💂', '🕵️‍♂️'];
 const girlAvatars = ['👧', '👱‍♀️', '👩‍🦰', '👩‍🦳', '👩', '🧕', '👸', '🦸‍♀️', '🦹‍♀️', '💁‍♀️', '🙅‍♀️', '🙆‍♀️', '💃', '👯‍♀️'];
@@ -449,6 +433,30 @@ firebaseModal.addEventListener('click', (e) => {
     }
 });
 
+function initDOMReferences() {
+    childrenContainer = document.getElementById('children-container');
+    mainContent = document.getElementById('main-content');
+    addChildBtn = document.getElementById('add-child-btn');
+    addChildModal = document.getElementById('add-child-modal');
+    newChildNameInput = document.getElementById('new-child-name');
+    saveChildBtn = document.getElementById('save-child');
+    cancelChildBtn = document.getElementById('cancel-child');
+    childNameDisplay = document.getElementById('child-name');
+    totalPointsDisplay = document.getElementById('total-points');
+    historyList = document.getElementById('history-list');
+    clearHistoryBtn = document.getElementById('clear-history');
+    customActionInput = document.getElementById('custom-action-input');
+    addCustomActionBtn = document.getElementById('add-custom-action');
+    deleteChildBtn = document.getElementById('delete-child-btn');
+
+    firebaseModal = document.getElementById('firebase-modal');
+    saveFirebaseConfigBtn = document.getElementById('save-firebase-config');
+    cancelFirebaseConfigBtn = document.getElementById('cancel-firebase-config');
+    clearFirebaseConfigBtn = document.getElementById('clear-firebase-config');
+    configFirebaseBtn = document.getElementById('config-firebase-btn');
+    storageStatus = document.getElementById('storage-status');
+}
+
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((registration) => {
@@ -460,5 +468,7 @@ if ('serviceWorker' in navigator) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+    initDOMReferences();
+    resetGenderSelection();
     initFirebase();
 });
