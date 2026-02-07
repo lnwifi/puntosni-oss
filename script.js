@@ -338,100 +338,9 @@ function clearFirebaseConfig() {
     }
 }
 
-addChildBtn.addEventListener('click', () => {
-    addChildModal.classList.add('active');
-    newChildNameInput.focus();
-    resetGenderSelection();
-});
 
-cancelChildBtn.addEventListener('click', () => {
-    addChildModal.classList.remove('active');
-    newChildNameInput.value = '';
-    resetGenderSelection();
-});
 
-document.querySelectorAll('.gender-option').forEach(btn => {
-    btn.addEventListener('click', () => {
-        document.querySelectorAll('.gender-option').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        selectedGender = btn.dataset.gender;
-        selectedAvatar = btn.dataset.avatar;
-    });
-});
 
-saveChildBtn.addEventListener('click', () => {
-    addChild(newChildNameInput.value);
-    addChildModal.classList.remove('active');
-    newChildNameInput.value = '';
-});
-
-newChildNameInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-        addChild(newChildNameInput.value);
-        addChildModal.classList.remove('active');
-        newChildNameInput.value = '';
-    }
-});
-
-document.querySelectorAll('.action-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const action = btn.dataset.action;
-        const isPenalty = btn.classList.contains('penalty');
-        handleAction(action, isPenalty ? -10 : 10);
-    });
-});
-
-document.querySelectorAll('.redeem-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const rewardCard = btn.closest('.reward-card');
-        const points = parseInt(rewardCard.dataset.points);
-        const rewardName = rewardCard.querySelector('.reward-name').textContent;
-        redeemReward(points, rewardName);
-    });
-});
-
-addCustomActionBtn.addEventListener('click', () => {
-    const action = customActionInput.value.trim();
-    if (action) {
-        handleAction(action, 10);
-        customActionInput.value = '';
-    }
-});
-
-customActionInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-        const action = customActionInput.value.trim();
-        if (action) {
-            handleAction(action, 10);
-            customActionInput.value = '';
-        }
-    }
-});
-
-clearHistoryBtn.addEventListener('click', clearHistory);
-deleteChildBtn.addEventListener('click', deleteChild);
-
-addChildModal.addEventListener('click', (e) => {
-    if (e.target === addChildModal) {
-        addChildModal.classList.remove('active');
-        newChildNameInput.value = '';
-        resetGenderSelection();
-    }
-});
-
-configFirebaseBtn.addEventListener('click', () => {
-    firebaseModal.classList.add('active');
-});
-
-saveFirebaseConfigBtn.addEventListener('click', saveFirebaseConfig);
-cancelFirebaseConfigBtn.addEventListener('click', cancelFirebaseConfig);
-clearFirebaseConfigBtn.addEventListener('click', clearFirebaseConfig);
-
-firebaseModal.addEventListener('click', (e) => {
-    if (e.target === firebaseModal) {
-        cancelFirebaseConfig();
-    }
-});
 
 function initDOMReferences() {
     childrenContainer = document.getElementById('children-container');
@@ -457,6 +366,108 @@ function initDOMReferences() {
     storageStatus = document.getElementById('storage-status');
 }
 
+function initEventListeners() {
+    if (!addChildBtn) {
+        console.error('Error: addChildBtn no encontrado');
+        return;
+    }
+
+    addChildBtn.addEventListener('click', () => {
+        addChildModal.classList.add('active');
+        newChildNameInput.focus();
+        resetGenderSelection();
+    });
+
+    cancelChildBtn.addEventListener('click', () => {
+        addChildModal.classList.remove('active');
+        newChildNameInput.value = '';
+        resetGenderSelection();
+    });
+
+    document.querySelectorAll('.gender-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.gender-option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedGender = btn.dataset.gender;
+            selectedAvatar = btn.dataset.avatar;
+        });
+    });
+
+    saveChildBtn.addEventListener('click', () => {
+        addChild(newChildNameInput.value);
+        addChildModal.classList.remove('active');
+        newChildNameInput.value = '';
+    });
+
+    newChildNameInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            addChild(newChildNameInput.value);
+            addChildModal.classList.remove('active');
+            newChildNameInput.value = '';
+        }
+    });
+
+    document.querySelectorAll('.action-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const action = btn.dataset.action;
+            const isPenalty = btn.classList.contains('penalty');
+            handleAction(action, isPenalty ? -10 : 10);
+        });
+    });
+
+    document.querySelectorAll('.redeem-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const rewardCard = btn.closest('.reward-card');
+            const points = parseInt(rewardCard.dataset.points);
+            const rewardName = rewardCard.querySelector('.reward-name').textContent;
+            redeemReward(points, rewardName);
+        });
+    });
+
+    addCustomActionBtn.addEventListener('click', () => {
+        const action = customActionInput.value.trim();
+        if (action) {
+            handleAction(action, 10);
+            customActionInput.value = '';
+        }
+    });
+
+    customActionInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            const action = customActionInput.value.trim();
+            if (action) {
+                handleAction(action, 10);
+                customActionInput.value = '';
+            }
+        }
+    });
+
+    clearHistoryBtn.addEventListener('click', clearHistory);
+    deleteChildBtn.addEventListener('click', deleteChild);
+
+    addChildModal.addEventListener('click', (e) => {
+        if (e.target === addChildModal) {
+            addChildModal.classList.remove('active');
+            newChildNameInput.value = '';
+            resetGenderSelection();
+        }
+    });
+
+    configFirebaseBtn.addEventListener('click', () => {
+        firebaseModal.classList.add('active');
+    });
+
+    saveFirebaseConfigBtn.addEventListener('click', saveFirebaseConfig);
+    cancelFirebaseConfigBtn.addEventListener('click', cancelFirebaseConfig);
+    clearFirebaseConfigBtn.addEventListener('click', clearFirebaseConfig);
+
+    firebaseModal.addEventListener('click', (e) => {
+        if (e.target === firebaseModal) {
+            cancelFirebaseConfig();
+        }
+    });
+}
+
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then((registration) => {
@@ -469,6 +480,7 @@ if ('serviceWorker' in navigator) {
 
 window.addEventListener('DOMContentLoaded', () => {
     initDOMReferences();
+    initEventListeners();
     resetGenderSelection();
     initFirebase();
 });
